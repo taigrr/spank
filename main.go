@@ -47,19 +47,19 @@ var haloAudio embed.FS
 var lizardAudio embed.FS
 
 var (
-	sexyMode     bool
-	haloMode     bool
-	lizardMode   bool
-	customPath   string
-	customFiles  []string
-	fastMode     bool
-	minAmplitude float64
-	cooldownMs   int
-	stdioMode      bool
-	volumeScaling  bool
-	paused         bool
-	pausedMu       sync.RWMutex
-	speedRatio     float64
+	sexyMode      bool
+	haloMode      bool
+	lizardMode    bool
+	customPath    string
+	customFiles   []string
+	fastMode      bool
+	minAmplitude  float64
+	cooldownMs    int
+	stdioMode     bool
+	volumeScaling bool
+	paused        bool
+	pausedMu      sync.RWMutex
+	speedRatio    float64
 )
 
 // sensorReady is closed once shared memory is created and the sensor
@@ -217,7 +217,7 @@ func (st *slapTracker) getFile(score float64) string {
 	// At sustained max slap rate, score reaches ssMax which maps
 	// to the final file.
 	maxIdx := len(st.pack.files) - 1
-	idx := min(int(float64(len(st.pack.files)) * (1.0 - math.Exp(-(score-1)/st.scale))), maxIdx)
+	idx := min(int(float64(len(st.pack.files))*(1.0-math.Exp(-(score-1)/st.scale))), maxIdx)
 	return st.pack.files[idx]
 }
 
@@ -451,7 +451,7 @@ func listenForSlaps(ctx context.Context, pack *soundPack, accelRing *shm.RingBuf
 		num, score := tracker.record(now)
 		file := tracker.getFile(score)
 		if stdioMode {
-			event := map[string]interface{}{
+			event := map[string]any{
 				"timestamp":  now.Format(time.RFC3339Nano),
 				"slapNumber": num,
 				"amplitude":  ev.Amplitude,
@@ -485,10 +485,10 @@ var speakerSampleRate beep.SampleRate
 // (base 2): -3.0 is ~1/8 volume, 0.0 is full volume.
 func amplitudeToVolume(amplitude float64) float64 {
 	const (
-		minAmp   = 0.05  // softest detectable
-		maxAmp   = 0.80  // treat anything above this as max
-		minVol   = -3.0  // quietest playback (1/8 volume with base 2)
-		maxVol   = 0.0   // full volume
+		minAmp = 0.05 // softest detectable
+		maxAmp = 0.80 // treat anything above this as max
+		minVol = -3.0 // quietest playback (1/8 volume with base 2)
+		maxVol = 0.0  // full volume
 	)
 
 	// Clamp
@@ -665,5 +665,8 @@ func processCommands(r io.Reader, w io.Writer) {
 				fmt.Fprintf(w, `{"error":"unknown command: %s"}%s`, cmd.Cmd, "\n")
 			}
 		}
+	}
+	if err := scanner.Err(); err != nil && stdioMode {
+		fmt.Fprintf(w, `{"error":"reading stdin: %s"}%s`, err.Error(), "\n")
 	}
 }

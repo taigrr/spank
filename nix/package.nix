@@ -1,6 +1,6 @@
-{ lib, buildGoModule, go_1_26 }:
+{ lib, buildGoModule, go_1_27 }:
 
-buildGoModule.override { go = go_1_26; } {
+buildGoModule.override { go = go_1_27; } {
   pname = "spank";
   version = "0-unstable";
 
