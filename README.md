@@ -20,7 +20,7 @@ Uses the Apple Silicon accelerometer (Bosch BMI286 IMU via IOKit HID) to detect 
 
 - macOS on Apple Silicon (any M-series chip M2 or greater, or the M1 Pro SKU specifically, no other M1/A-series chips!)
 - `sudo` (for IOKit HID accelerometer access)
-- Go 1.26+ (if building from source)
+- Go 1.27.5+ (if building from source)
 
 ## Install
 
@@ -234,4 +234,5 @@ Sensor reading and vibration detection ported from [olvvier/apple-silicon-accele
 MIT
 
 <!-- Links -->
+
 [readme-zh-link]: ./README-zh.md

@@ -20,7 +20,7 @@
 
 - 基于 Apple Silicon 的 macOS（任何 M2 及以上型号的 M 系列芯片，或特定的 M1 Pro 型号，不包括其他 M1/A 系列芯片！）
 - `sudo`（用于访问加速度传感器）
-- Go 1.26+（如果从源代码构建）
+- Go 1.27.5+（如果从源代码构建）
 
 ## 安装
 
@@ -234,4 +234,5 @@ sudo launchctl unload /Library/LaunchDaemons/com.taigrr.spank.plist
 MIT
 
 <!-- Links -->
+
 [readme-en-link]: ./README.md
